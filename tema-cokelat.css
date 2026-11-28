@@ -24,7 +24,7 @@ body #tab a.on span{background:#ecd8c3}
 :root{--blk:clamp(8px,2vw,16px);--sec:clamp(26px,5vw,40px);--ovl:0px}
 body{background-color:#fbf3e9}
 section{padding:var(--sec) 0;position:relative}
-.topbg,.phead{border-radius:0;padding-bottom:84px}
+.topbg,.phead{border-radius:0}
 .alt{margin:var(--blk) 12px;border-radius:32px;overflow:hidden}
 .alt>.wrap{position:relative;z-index:1}
 .alt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%238D6350' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 95C30 70 50 45 85 12'/%3E%3Cpath d='M28 74c-10-2-14-10-12-18 9 1 14 8 12 18zM44 56c-9-4-11-13-7-20 9 3 11 11 7 20zM62 38c-8-5-8-14-2-20 8 4 9 12 2 20zM36 66c8-1 15 3 18 10-9 3-16-1-18-10zM54 48c8-1 14 3 17 9-9 3-15 0-17-9z'/%3E%3C/svg%3E") right -8px top -6px/96px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%238D6350' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 95C30 70 50 45 85 12'/%3E%3Cpath d='M28 74c-10-2-14-10-12-18 9 1 14 8 12 18zM44 56c-9-4-11-13-7-20 9 3 11 11 7 20zM62 38c-8-5-8-14-2-20 8 4 9 12 2 20zM36 66c8-1 15 3 18 10-9 3-16-1-18-10zM54 48c8-1 14 3 17 9-9 3-15 0-17-9z'/%3E%3C/svg%3E") left -8px bottom -6px/96px no-repeat;}
@@ -35,12 +35,12 @@ main>section:not(.alt):not(.sp-hero):not(.sp-white):not(.sp-dark):not(.sp-cta)::
 footer{border-radius:36px 36px 0 0;margin-top:var(--blk)}
 
 /* Tepi bawah hero bergelombang (S-curve lembut) */
-.topbg,.phead,.sp-hero{--wh:56px;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - var(--wh) + 1px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V28C1300 38 1140 20 920 14C700 8 560 50 380 66C240 78 120 62 0 40Z'/%3E%3C/svg%3E") bottom/100% var(--wh) no-repeat;mask:linear-gradient(#000,#000) top/100% calc(100% - var(--wh) + 1px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V28C1300 38 1140 20 920 14C700 8 560 50 380 66C240 78 120 62 0 40Z'/%3E%3C/svg%3E") bottom/100% var(--wh) no-repeat}
-@media(min-width:700px){.topbg,.phead,.sp-hero{--wh:84px}}
+.topbg,.phead,.sp-hero{--wh:48px;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - var(--wh) + 1px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V28C1300 38 1140 20 920 14C700 8 560 50 380 66C240 78 120 62 0 40Z'/%3E%3C/svg%3E") bottom/100% var(--wh) no-repeat;mask:linear-gradient(#000,#000) top/100% calc(100% - var(--wh) + 1px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V28C1300 38 1140 20 920 14C700 8 560 50 380 66C240 78 120 62 0 40Z'/%3E%3C/svg%3E") bottom/100% var(--wh) no-repeat}
+@media(min-width:700px){.topbg,.phead,.sp-hero{--wh:60px}}
 
 /* Sambungan hero ke panel pertama + napas kiri-kanan */
-:root{--wh:56px}
-@media(min-width:700px){:root{--wh:84px}}
+:root{--wh:48px}
+@media(min-width:700px){:root{--wh:60px}}
 .topbg,.phead,.sp-hero{position:relative;z-index:1}
 .topbg+.alt,.phead+.alt,.sp-hero+.alt{margin:calc(var(--wh) * -1) 0 var(--blk);max-width:none;border-radius:0 0 32px 32px;padding-top:calc(var(--sec) + var(--wh));z-index:0}
 .topbg+.alt::after,.phead+.alt::after,.sp-hero+.alt::after{content:"";display:block}
@@ -67,3 +67,14 @@ header .wrap{padding-left:22px;padding-right:22px}
 .helpbox p{margin:6px 0 0}
 @media(min-width:700px){.helpbox{grid-template-columns:1fr auto;text-align:left;justify-items:start;align-items:center;gap:28px;padding:30px 44px}}
 main>section.helpwrap::after{content:none!important}
+
+:root{--artw:min(62vw,230px);--hh:0px}
+@media(min-width:860px){:root{--artw:260px;--hh:450px}}
+.topbg,.phead{padding-top:26px;padding-bottom:calc(var(--wh) + 4px);min-height:var(--hh)}
+@media(min-width:860px){.topbg,.phead{display:flex;align-items:center}.topbg>.wrap,.phead>.wrap{width:100%}}
+.logobox{width:var(--artw)!important;height:var(--artw)!important;aspect-ratio:1/1!important;align-self:center!important}
+.topbg h1,.phead h1{font-size:clamp(2rem,7.4vw,2.8rem)}
+.topbg p,.phead p{font-size:1rem}
+.topbg .hero p{margin-top:8px}
+.topbg .tag,.topbg .five{margin-top:6px!important;font-size:.9rem!important}
+.topbg .hero{padding:0}

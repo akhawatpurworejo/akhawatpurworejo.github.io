@@ -223,13 +223,6 @@ body.vm{--sp-gap:clamp(16px,3vw,24px);--sec:clamp(16px,3vw,24px)}
 
 /* v12 Visi & Misi: hero lebih ringkas, gelombang lebih naik, tanpa hiasan di atas judul */
 .vm .hd::before{content:none}
-.vm .sp-hero{padding:14px 0 calc(var(--wh) + 2px)}
-.vm .sp-hero .sp-art{width:min(58vw,210px);margin-top:10px}
-.vm .sp-hero-in{gap:6px}
-@media(min-width:860px){.vm .sp-hero{padding-top:30px}.vm .sp-hero .sp-art{width:min(100%,260px);margin:0}.vm .sp-hero-in{gap:36px}}
-body.vm{--wh:60px}
-.vm .sp-hero{--wh:60px;padding-top:22px}
-@media(min-width:860px){.vm .sp-hero{padding-top:26px}}
 .vm .vrow .sp-head{width:100%}
 
 /* v14 Kontak: ilustrasi menyatu dengan formulir (satu latar) */
@@ -263,3 +256,21 @@ body.vm{--wh:60px}
 .faq details:nth-of-type(6n+5) summary::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B4A3A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.500%22/%3E%3Cpath d=%22M12 7v5l3 2%22/%3E%3C/svg%3E")}
 .faq details:nth-of-type(6n+6) summary::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B4A3A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d=%22M12 20s-7-4.500-7-10a4 4 0 017-2.500A4 4 0 0119 10c0 5.500-7 10-7 10z%22/%3E%3C/svg%3E")}
 .faqart svg{position:relative;z-index:1}
+
+/* v17 hero seragam: tinggi, gelombang, dan bingkai lingkaran sama di semua halaman */
+:root{--artw:min(62vw,230px);--hh:0px}
+@media(min-width:860px){:root{--artw:260px;--hh:450px}}
+.sp-hero,.topbg,.phead{padding-top:26px;padding-bottom:calc(var(--wh) + 4px);min-height:var(--hh)}
+@media(min-width:860px){.sp-hero,.topbg,.phead{display:flex;align-items:center}.sp-hero>.wrap,.topbg>.wrap,.phead>.wrap{width:100%}}
+.sp-art,.logobox{width:var(--artw)!important;height:var(--artw)!important;aspect-ratio:1/1!important;border-radius:50%;align-self:center!important;flex:none}
+.sp-art{margin-top:14px;padding:0}
+@media(min-width:860px){.sp-art{margin:0}}
+.sp-art img{max-height:92%;max-width:92%}
+.sp-art:has(img[src*="duo"]) img{max-height:none;max-width:none}
+.faqart svg{width:88%}
+/* teks hero lebih ringkas agar tinggi seragam */
+.sp-hero h1{font-size:clamp(2rem,7.4vw,2.8rem)!important}
+.sp-hero .sp-ital{font-size:clamp(1.15rem,4.4vw,1.45rem)!important;margin-top:8px}
+.sp-hero .lead{font-size:1rem;margin-top:10px;max-width:50ch}
+.sp-hero .row{margin-top:16px}
+.sp-pill{margin-bottom:10px}
