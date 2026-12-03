@@ -6,7 +6,7 @@ var SD={"ride": {"n": "Akhawat Ride", "m": "R", "s": "Layanan antar-jemput untuk
 var W={};try{W=(JSON.parse(localStorage.getItem(CK)||'{}')||{}).v2||{}}catch(e){}
 /* PAKAI_TEKS_BAWAAN: true = teks di halaman memakai teks dari file HTML, teks lama tersimpan di admin diabaikan.
    Nomor WA, Instagram, desain, foto, dan kolom formulir pesan tetap dibaca dari admin. Ubah ke false untuk kembali ke teks dari admin. */
-var PAKAI_TEKS_BAWAAN=true;
+var PAKAI_TEKS_BAWAAN=!(W&&W.text_version>=2); /* otomatis memakai teks dari admin setelah admin versi baru disimpan */
 if(PAKAI_TEKS_BAWAAN){var K={};['home','tentang','visi','lay','faq','kontak','testi','svc','global','design'].forEach(function(k){if(W[k])K[k]=W[k]});
  var G=K.global||{};K.global={wa:G.wa,wa_msg:G.wa_msg,ig:G.ig};if(K.home)K.home={hero_img:K.home.hero_img};
  ['home','tentang','visi','lay','faq','kontak','testi','svc'].forEach(function(k){if(k!=='home'&&k!=='global')delete K[k]});
