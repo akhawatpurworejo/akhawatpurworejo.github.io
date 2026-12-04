@@ -274,3 +274,7 @@ body.vm{--sp-gap:clamp(16px,3vw,24px);--sec:clamp(16px,3vw,24px)}
 .sp-hero .lead{font-size:1rem;margin-top:10px;max-width:50ch}
 .sp-hero .row{margin-top:16px}
 .sp-pill{margin-bottom:10px}
+
+/* ikon layanan dari admin (gambar) di halaman detail */
+.sp-pill img.dimg{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none}
+.sp-ic img.dimg{width:48px;height:48px;border-radius:50%;object-fit:cover}
