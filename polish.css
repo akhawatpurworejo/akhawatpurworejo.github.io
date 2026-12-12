@@ -107,3 +107,18 @@ header{background-color:#faf4ea!important;-webkit-backdrop-filter:none;backdrop-
   .icons.hsv .ic small{grid-area:s;font-size:.85rem}
   .icons.hsv .ic .more{grid-area:m;margin-top:4px}
 }
+
+/* 9. Perapian lanjutan (v4) */
+.kbox::after,.helpbox::after,.kbox::before,.helpbox::before{content:none!important}
+.hnote{position:relative;z-index:2}
+.sp-hero{padding-bottom:calc(var(--wh,48px) + 40px)}
+strong,.kcard strong,summary,h3,.sp-ic h3{font-family:"Cormorant Garamond",Georgia,serif}
+strong{font-weight:600}
+summary{font-family:"DM Sans",system-ui,sans-serif;font-weight:600}
+i{font-family:inherit}
+body{font-variant-numeric:lining-nums}
+@media(max-width:699px){
+  footer a{padding:3px 0}
+  footer li,footer p{margin-block:2px}
+  .scard .list li:nth-child(n+3){display:none}
+}
