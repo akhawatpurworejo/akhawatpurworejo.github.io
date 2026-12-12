@@ -77,3 +77,20 @@ h2::before,h2::after,.sp-head h2::before,.sp-head h2::after{content:none!importa
 .kform::before,.kform::after,.kcard::before,.kcard::after{content:none!important}
 .pimg{aspect-ratio:4/3}
 @media(min-width:700px){.pimg{aspect-ratio:1}}
+
+/* 6. Ukuran lebih ringkas di HP */
+@media(max-width:699px){
+  html{font-size:15px}
+  p,li{font-size:.95rem;line-height:1.6}
+  h1{font-size:clamp(2rem,8vw,2.5rem)}
+  h2{font-size:clamp(1.55rem,6vw,1.9rem)}
+  .disc{width:68px;height:68px;border-width:3px}
+  .disc.sm{width:52px;height:52px}
+  .icons .ic{padding:14px 10px;gap:6px}
+  .icons .ic p{font-size:.85rem;line-height:1.5}
+  .scard,.tt,.kcard,.kform,.pcard{padding:14px}
+  .btn{min-height:44px;padding-inline:20px}
+}
+
+/* 7. Logo di header tidak terpotong */
+.lg{object-fit:contain;background:#fff;padding:2px;box-sizing:border-box}
