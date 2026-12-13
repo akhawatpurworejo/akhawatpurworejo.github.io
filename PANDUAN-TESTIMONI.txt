@@ -1,0 +1,47 @@
+PANDUAN SISTEM TESTIMONI AKHAWAT
+================================
+
+URUTAN PEMASANGAN (penting)
+1. Buka Supabase > SQL Editor > New query. Salin seluruh isi sql/migrasi-testimoni.sql, lalu Run.
+   Skrip ini hanya MENAMBAH kolom, aturan, dan penyimpanan. Tidak ada data yang dihapus,
+   dan testimoni lama yang sudah tampil tetap tampil.
+2. Setelah itu, unggah semua file dari zip ini ke GitHub (timpa file lama).
+3. Muat ulang situs lewat tab penyamaran (agar tidak memakai cache lama).
+   Kalau Anda membuka admin sebelum langkah 1, tab Testimoni menampilkan peringatan merah.
+
+PERUBAHAN DATABASE (tabel site_testimonials, hanya penambahan)
+- full_name: nama asli pelanggan. Hanya admin yang bisa membacanya; pengunjung dicabut izin bacanya.
+- status: pending / approved / rejected (kolom approved lama tetap dipakai dan selalu sejalan).
+- consent_web, consent_social, consent_photo, consent_at: catatan persetujuan pelanggan.
+- photos: daftar foto di penyimpanan PRIVAT. photos_pub: salinan foto yang boleh publik.
+- Penjaga di server: kiriman publik selalu "menunggu"; testimoni tanpa izin website tidak bisa disetujui;
+  foto hanya bisa publik jika disetujui DAN pelanggan mengizinkan foto; maksimal 3 foto.
+
+PENYIMPANAN FOTO (Supabase Storage, dua bucket baru)
+- testimonial-private (tertutup): tempat semua foto kiriman. Pengunjung hanya boleh mengunggah, tidak bisa membaca.
+  Batas server: 5 MB dan hanya JPG/PNG/WEBP.
+- testimonial-public (terbuka): hanya berisi salinan foto yang sudah disetujui dan diizinkan.
+  Foto dihapus dari sini otomatis saat testimoni disembunyikan/ditolak/dihapus lewat admin.
+- Di browser, foto dikecilkan (maks 1600 px) dan disimpan ulang sebagai WEBP. Ini mempercepat situs dan
+  menghapus data lokasi/EXIF dari foto. Tidak ada deteksi wajah otomatis; imbauan "tanpa wajah"
+  adalah panduan bagi pelanggan, dan admin tetap memeriksa foto sebelum menyetujui.
+
+ALUR KERJA ADMIN (Dashboard > tab Testimoni)
+1. Pelanggan mengisi form -> testimoni berstatus "Menunggu persetujuan" (muncul pengingat merah di dashboard).
+2. Admin membaca ulasan, nama asli, nama tampilan, rating, foto, dan tiga persetujuan pelanggan.
+3. Tombol: Setujui & tampilkan / Tolak / Sembunyikan / Simpan nama (ubah nama tampilan) / Hapus foto / Hapus.
+4. Filter di atas daftar: Semua, Menunggu, Disetujui, Ditolak.
+5. Jika pelanggan tidak mengizinkan publikasi website, tombol Setujui dinonaktifkan.
+
+GENERATE POSTER
+1. Pada testimoni yang Disetujui dan mengizinkan media sosial, tekan "Generate Poster".
+2. Pilih Template A (Minimalis Quote) atau Template B (Customer Experience).
+   Template B memakai foto hanya jika pelanggan mengizinkan foto; jika tidak, otomatis tanpa foto.
+3. Tekan Unduh JPG atau Unduh PNG (1080 x 1350 px). "Kembali ke data testimoni" menutup layar poster.
+4. Poster memakai nama tampilan pilihan pelanggan (inisial atau nama lengkap), bukan nama asli.
+   Testimoni lama yang belum punya catatan izin media sosial tidak bisa dibuatkan poster.
+
+FILE YANG DIUBAH / DITAMBAH
+Diubah : testimoni.html (form), admin.html (tab Testimoni memakai modul baru).
+Baru   : testimoni.js, testimoni.css, testimoni-admin.js, testimoni-poster.js, sql/migrasi-testimoni.sql.
+File lain tidak disentuh.
