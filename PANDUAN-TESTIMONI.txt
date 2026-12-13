@@ -2,7 +2,11 @@ PANDUAN SISTEM TESTIMONI AKHAWAT
 ================================
 
 URUTAN PEMASANGAN (penting)
-1. Buka Supabase > SQL Editor > New query. Salin seluruh isi sql/migrasi-testimoni.sql, lalu Run.
+1. Buka Supabase > SQL Editor > New query. Jalankan DUA skrip secara berurutan (masing-masing Run sendiri):
+   a) sql/migrasi-testimoni.sql  (foto, persetujuan, moderasi)
+   b) sql/galeri-testimoni.sql   (galeri gambar testimoni)
+   Jika muncul peringatan "Potensi masalah terdeteksi", pilih Run this query. Isinya aman, tidak menghapus data.
+   Matikan terjemahan otomatis Chrome di halaman Supabase, karena bisa membuat halamannya error.
    Skrip ini hanya MENAMBAH kolom, aturan, dan penyimpanan. Tidak ada data yang dihapus,
    dan testimoni lama yang sudah tampil tetap tampil.
 2. Setelah itu, unggah semua file dari zip ini ke GitHub (timpa file lama).
@@ -33,6 +37,14 @@ ALUR KERJA ADMIN (Dashboard > tab Testimoni)
 4. Filter di atas daftar: Semua, Menunggu, Disetujui, Ditolak.
 5. Jika pelanggan tidak mengizinkan publikasi website, tombol Setujui dinonaktifkan.
 
+GALERI TESTIMONI (gambar yang Anda unggah sendiri)
+1. Admin > tab Testimoni > bagian "Galeri testimoni" di paling atas.
+2. Pilih satu atau beberapa gambar (JPG/PNG/WEBP, maks. 5 MB). Gambar dikecilkan otomatis agar situs tetap cepat.
+3. Tiap gambar bisa diberi keterangan, digeser urutannya (panah), disembunyikan/ditampilkan, atau dihapus.
+4. Gambar tampil di halaman Testimoni pada bagian "Galeri Testimoni" dan bisa diklik untuk diperbesar.
+   Bagian ini otomatis tersembunyi jika galeri kosong.
+5. Samarkan nama, nomor telepon, dan wajah pelanggan sebelum mengunggah tangkapan layar.
+
 GENERATE POSTER
 1. Pada testimoni yang Disetujui dan mengizinkan media sosial, tekan "Generate Poster".
 2. Pilih Template A (Minimalis Quote) atau Template B (Customer Experience).
@@ -43,5 +55,8 @@ GENERATE POSTER
 
 FILE YANG DIUBAH / DITAMBAH
 Diubah : testimoni.html (form), admin.html (tab Testimoni memakai modul baru).
-Baru   : testimoni.js, testimoni.css, testimoni-admin.js, testimoni-poster.js, sql/migrasi-testimoni.sql.
+Baru   : testimoni.js, testimoni.css, testimoni-admin.js, testimoni-poster.js, sql/migrasi-testimoni.sql, sql/galeri-testimoni.sql.
+
+ALAMAT ADMIN
+Alamat situs Anda ditambah /admin.html (contoh: akhawatpurworejo.github.io/admin.html). Masuk dengan akun admin Supabase Anda seperti biasa.
 File lain tidak disentuh.
