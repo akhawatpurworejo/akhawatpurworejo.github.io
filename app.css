@@ -1,0 +1,32 @@
+/* app.css — gaya aplikasi untuk HP (terinspirasi aplikasi Babaha Kebab). Warna dan font Akhawat tidak berubah.
+   Dimuat paling akhir; hapus tag <link> app.css jika ingin kembali ke tampilan sebelumnya. */
+@media(max-width:699px){
+/* header ringkas: logo + nama + tagline, tombol menu berupa ikon */
+header .wrap{height:64px}
+.logo{font-size:1.2rem;letter-spacing:.1em;min-height:0}
+.logo:has(.lg){display:inline-grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+.logo:has(.lg) .lg{grid-row:1/3;width:42px;height:42px}
+.logo::after{content:"Personal Service, Thoughtful Care";display:none}
+.logo:has(.lg)::after{display:block;grid-column:2;font:400 .64rem/1.25 "DM Sans",system-ui,sans-serif;letter-spacing:.01em;color:var(--mut,#6F5B4E)}
+header .menu{font-size:0!important;line-height:0;width:44px;min-width:44px;padding:0;border-radius:14px;position:relative}
+header .menu::before{content:"";position:absolute;inset:0;margin:auto;width:20px;height:14px;background:linear-gradient(currentColor 0 0) top/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) bottom/100% 2px no-repeat}
+/* judul bagian: label kecil, judul rata kiri bergaris lengkung, tautan "Lihat semua" */
+.sp-head{display:block!important;text-align:left!important;position:relative;margin-bottom:16px}
+.sp-head h2{margin-left:0!important;margin-right:auto!important}
+.sp-head h2,.sp-head p{text-align:left!important}
+.sp-head h2{display:block!important;justify-content:flex-start!important;width:fit-content;max-width:100%;padding-bottom:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 8'%3E%3Cpath d='M2 5c14-5 26 3 40-1s30-2 52 1' fill='none' stroke='%23C9A36A' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/84px 7px no-repeat}
+.sp-head p{margin-top:4px}
+.eyebrow{display:block;font:600 .7rem "DM Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mocha,#8A5F44);margin-bottom:6px}
+.seeall{position:absolute;right:0;top:0;display:inline-flex;align-items:center;min-height:32px;font:600 .85rem "DM Sans",system-ui,sans-serif;color:var(--mocha,#8A5F44);text-decoration:none}
+/* daftar layanan di Beranda: kartu yang bisa digeser ke samping */
+.icons.hsv{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important;max-width:none!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:22px;margin:0 -22px;padding:4px 22px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.icons.hsv::-webkit-scrollbar{display:none}
+.icons.hsv .ic{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-items:normal;text-align:left;grid-template-columns:none;grid-template-areas:none;flex:0 0 76%;max-width:300px;width:auto;scroll-snap-align:start;gap:6px;padding:18px}
+.icons.hsv .ic .disc{grid-area:auto!important;width:56px!important;height:56px!important;margin-bottom:4px}
+.icons.hsv .ic b,.icons.hsv .ic small,.icons.hsv .ic .more{grid-area:auto!important}
+.icons.hsv .ic .more{margin-top:auto;padding-top:8px}
+/* kartu dan tombol lebih bulat, ada respons sentuhan */
+.ic,.scard,.tt,.kcard,.pcard,.kform,.helpbox{border-radius:22px}
+.ic,.scard,.btn,.tchip{transition:transform .12s ease}
+.ic:active,.scard:active,.btn:active,.tchip:active{transform:scale(.97)}
+}

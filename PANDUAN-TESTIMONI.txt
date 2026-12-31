@@ -60,3 +60,8 @@ Baru   : testimoni.js, testimoni.css, testimoni-admin.js, testimoni-poster.js, s
 ALAMAT ADMIN
 Alamat situs Anda ditambah /admin.html (contoh: akhawatpurworejo.github.io/admin.html). Masuk dengan akun admin Supabase Anda seperti biasa.
 File lain tidak disentuh.
+
+GAYA APLIKASI (HP)
+app.css memberi tampilan seperti aplikasi di HP: header ringkas dengan tagline, judul bagian rata kiri dengan label kecil dan garis lengkung,
+daftar layanan Beranda bisa digeser ke samping, kartu dan tombol lebih bulat. Warna dan font Akhawat tidak berubah.
+Untuk membatalkan: hapus tag <link href="app.css..."> di berkas HTML, atau hapus app.css.
